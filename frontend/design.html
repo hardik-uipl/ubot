@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dashboard Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- CSS VARIABLES & THEME CONFIGURATION --- */
+        :root {
+            /* LIGHT MODE (Default values overridden by data-theme="dark") */
+            --bg-body: #E7EAEF;
+            --bg-sidebar: #FFFFFF;
+            --bg-input: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --text-primary: #1a1a1a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --input-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --logo-color: #000;
+
+            /* Toggle Switch Colors */
+            --toggle-bg: #cbd5e1;
+            --toggle-circle: #fff;
+        }
+
+        [data-theme="dark"] {
+            /* DARK MODE (Matching your image hex codes) */
+            --bg-body: #0D0F19;
+            --bg-sidebar: #181F2F;
+            --bg-input: #1e293b;
+            /* Slightly lighter than sidebar for contrast */
+            --bg-card: #181F2F;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border-color: #2d3748;
+            --accent-gradient: radial-gradient(circle at top right, #1e293b, #0D0F19);
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            --input-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+            --logo-color: #fff;
+
+            --toggle-bg: #475569;
+            --toggle-circle: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            /* Subtle background tech pattern simulation */
+            background-image:
+                radial-gradient(at 80% 20%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 20% 80%, rgba(99, 102, 241, 0.1) 0px, transparent 50%);
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            /* Brand color */
+        }
+
+        .search-bar {
+            background-color: var(--bg-body);
+            border-radius: 20px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        .search-bar:focus-within {
+            border-color: #3b82f6;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            outline: none;
+            width: 100%;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+        }
+
+        .nav-item.new-chat {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .user-profile {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            background-image: url('https://i.pravatar.cc/150?img=11');
+            /* Placeholder image */
+            background-size: cover;
+        }
+
+        .user-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .user-info p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Theme Toggle Positioned Top Right */
+        .top-controls {
+            position: absolute;
+            top: 24px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-circle);
+            transition: .4s;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Icons inside switch */
+        .sun-icon,
+        .moon-icon {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        /* Center Area */
+        .hero-text {
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        /* Input Area */
+        .input-container {
+            width: 100%;
+            max-width: 700px;
+            background-color: var(--bg-input);
+            /* Explicit input bg */
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--input-shadow);
+            position: relative;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+
+            /* Replicating the glowing border effect from image subtly */
+            background-image: linear-gradient(var(--bg-input), var(--bg-input)), linear-gradient(to right, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .input-box {
+            width: 100%;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .input-box textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            resize: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            min-height: 60px;
+        }
+
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .attach-btn {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .send-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #1e293b;
+            /* Dark button usually */
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        [data-theme="light"] .send-btn {
+            background-color: #000;
+        }
+
+        /* Suggestions Grid */
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: #3b82f6;
+        }
+
+        .card h5 {
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .card-icon {
+            margin-top: 15px;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">
+            <i class="ph ph-aperture"></i>
+            <span>Noventiq</span>
+        </div>
+
+        <div class="search-bar">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="text" placeholder="Search">
+        </div>
+
+        <div class="nav-section">
+            <a href="#" class="nav-item new-chat active">
+                <i class="ph ph-plus"></i> New Chat
+            </a>
+            <a href="#" class="nav-item">
+                <i class="ph ph-books"></i> Library
+            </a>
+            <a href="#" class="nav-item">
+                <i class="ph ph-clock-counter-clockwise"></i> History
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">Chats</div>
+            <a href="#" class="nav-item">Data overview</a>
+            <a href="#" class="nav-item">Summary</a>
+            <a href="#" class="nav-item">Conversation</a>
+            <a href="#" class="nav-item">Conversation</a>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar"></div>
+            <div class="user-info">
+                <h4>Admin User</h4>
+                <p>admin@noventic.com</p>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <div class="top-controls">
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle" checked>
+                <span class="slider">
+                    <i class="ph ph-moon moon-icon" style="margin-left: 6px;"></i>
+                    <i class="ph ph-sun sun-icon" style="margin-right: 6px;"></i>
+                </span>
+            </label>
+        </div>
+
+        <h1 class="hero-text">What's on your mind?</h1>
+
+        <div class="input-container">
+            <div class="input-box">
+                <i class="ph ph-magic-wand" style="margin-top: 5px; color: var(--text-secondary);"></i>
+                <textarea placeholder="Ask anything..."></textarea>
+            </div>
+            <div class="input-actions">
+                <button class="attach-btn">
+                    <i class="ph ph-paperclip"></i> Attach
+                </button>
+                <button class="send-btn">
+                    <i class="ph ph-paper-plane-right-fill"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="suggestions-grid">
+            <div class="card">
+                <h5>Write a to-do list for a personal project</h5>
+                <div class="card-icon"><i class="ph ph-user"></i></div>
+            </div>
+            <div class="card">
+                <h5>Summarize this article in one paragraph</h5>
+                <div class="card-icon"><i class="ph ph-text-aa"></i></div>
+            </div>
+            <div class="card">
+                <h5>How does AI work in a technical capacity</h5>
+                <div class="card-icon"><i class="ph ph-code"></i></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const toggleSwitch = document.querySelector('#theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Function to switch theme
+        function switchTheme(e) {
+            if (e.target.checked) {
+                htmlElement.setAttribute('data-theme', 'dark');
+            } else {
+                htmlElement.setAttribute('data-theme', 'light');
+            }
+        }
+
+        // Event listener
+        toggleSwitch.addEventListener('change', switchTheme);
+    </script>
+</body>
+
+</html>

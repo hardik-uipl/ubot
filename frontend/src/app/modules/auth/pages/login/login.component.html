@@ -1,0 +1,81 @@
+<div class="login-container">
+    <!-- Background Elements -->
+    <div class="anime-background">
+        <div class="anime-circle" *ngFor="let circle of circles"></div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 ">
+                <div class="login-card">
+                    <div class="card-body p-4 ">
+                        <!-- Logo Section -->
+                        <div class="text-center mb-3">
+                            <img src="assets/images/logo.svg" alt="Noventiq Logo" class="logo img-fluid" />
+                        </div>
+                        
+                        <!-- Divider -->
+                        <div class="login-divider"></div>
+
+                        <!-- Login Title -->
+                        <h2 class="login-title text-center mb-3">Login</h2>
+
+                        <form (ngSubmit)="login()" novalidate>
+                            <!-- Email Input -->
+                            <div class="mb-4">
+                                <label for="emailInput" class="form-label">Email ID</label>
+                                <input type="email" class="form-control custom-input" id="emailInput"
+                                    [(ngModel)]="userId" name="userId" placeholder="Enter your Email" required
+                                    autocomplete="username" />
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="mb-4">
+                                <label for="passwordInput" class="form-label">Password</label>
+                                <div class="position-relative">
+                                    <input [type]="showPassword ? 'text' : 'password'" class="form-control custom-input"
+                                        id="passwordInput" [(ngModel)]="password" name="password"
+                                        placeholder="••••••••••••" required autocomplete="current-password" />
+                                    <i [class]="showPassword ? 'bi bi-eye password-toggle' : 'bi bi-eye-slash password-toggle'"
+                                        (click)="togglePasswordVisibility()"></i>
+                                </div>
+                            </div>
+
+                            <!-- Forgot Password -->
+                            <div class="text-end mb-4">
+                                <a href="javascript:void(0)" class="forgot-link">
+                                    Forgot your password?
+                                </a>
+                            </div>
+
+                            <!-- Error Message -->
+                            @if (errorMessage) {
+                            <div class="alert alert-danger mb-2" role="alert">
+                                {{ errorMessage }}
+                            </div>
+                            }
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn w-100 continue-button mb-6"
+                                [disabled]="!userId || !password || isLoading">
+                                @if (isLoading) {
+                                <span class="spinner-border spinner-border-sm me-2" role="status"
+                                    aria-hidden="true"></span>
+                                }
+                                <span>Continue</span>
+                            </button>
+
+                            <!-- Sign Up Link -->
+                            <div class="text-center px-4 mb-4">
+                                <span class="signup-text">Don't have an account? </span>
+                                <a href="javascript:void(0)" class="signup-link">
+                                    Sign up instead
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

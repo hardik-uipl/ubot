@@ -1,0 +1,62 @@
+<!-- Modern Navbar -->
+<app-navbar (toggleMobileMenu)="toggleMobileSidebar()"></app-navbar>
+<!-- Main Container -->
+<div class="main-container d-flex flex-column flex-lg-row">
+  <!-- Mobile Header -->
+
+
+  <!-- Sidebar -->
+  <app-sidebar [ngClass]="{
+        'd-lg-block': true,
+        'mobile-sidebar-open': showMobileSidebar
+      }" [activeConversationId]="activeChatId" (newChat)="createNewChat(); showMobileSidebar = false"
+    (loadConversation)="loadConversation($event); showMobileSidebar = false" (deleteChat)="onDeleteChat($event)"
+    (logout)="logout()">
+  </app-sidebar>
+
+  <!-- Mobile Overlay -->
+  @if (showMobileSidebar) {
+  <div class="mobile-overlay d-lg-none position-fixed w-100 h-100" (click)="showMobileSidebar = false"
+    style="left: 0; background: rgba(0, 0, 0, 0.5);"></div>
+  }
+
+  <!-- Chat Component -->
+  @if (isLoadingHistory) {
+  <div class="flex-grow-1 skeleton-loading-container">
+    <div class="skeleton-chat-preview">
+      <!-- User message skeleton -->
+      <div class="skeleton-message user-skeleton">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-content">
+          <div class="skeleton-line"></div>
+        </div>
+      </div>
+
+      <!-- Bot message skeleton -->
+      <div class="skeleton-message bot-skeleton">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-content">
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+        </div>
+      </div>
+
+      <!-- Another user message skeleton -->
+      <div class="skeleton-message user-skeleton">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-content">
+          <div class="skeleton-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  } @else {
+  <app-chat class="flex-grow-1" [messages]="messages" [isLoading]="isLoading" [loadingMessage]="loadingMessage"
+    [conversationId]="activeChatId" [userId]="username" (sendMessage)="onSendMessage($event)">
+  </app-chat>
+  }
+</div>
+
+<!-- Toast notifications -->
+<app-toast></app-toast>

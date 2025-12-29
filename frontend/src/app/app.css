@@ -1,0 +1,21 @@
+/* App Component Background */
+:host {
+    display: block;
+    /* width: 100%; */
+    /* height: 100vh; */
+    /* background: var(--background); */
+    /* background-image: url('/assets/images/backgroundubot.png'); */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Overlay for better readability */
+
+
+/* Ensure content is above overlay */
+:host>* {
+    position: relative;
+    z-index: 1;
+}

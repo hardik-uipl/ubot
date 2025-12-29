@@ -1,0 +1,64 @@
+<aside class="sidebar-container">
+  <div class="logo-section">
+    <div class="logo-icon">
+      <img src="assets/images/logo-white.png" alt="Logo" class="logo-dark-theme" />
+      <img src="assets/images/logo.svg" alt="Logo" class="logo-light-theme" />
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <i class="bi bi-search"></i>
+    <input type="text" placeholder="Search" [(ngModel)]="searchQuery" />
+  </div>
+
+  <div class="nav-section">
+    <a href="javascript:void(0)" class="heading-label  " (click)="onNewChat()">
+      <i class="bi bi-plus-lg"></i> New Chat
+    </a>
+    <div class="sidebar-divider"></div>
+  </div>
+
+  <div class="nav-section flex-grow-1 overflow-auto custom-scroll">
+    <div class="nav-label">Chats</div>
+
+    @if (isLoading && conversations.length === 0) {
+    @for (item of [1,2,3,4,5]; track item) {
+    <div class="skeleton-item">
+      <div class="skeleton-line"></div>
+    </div>
+    }
+    }
+
+    @if (searchQuery && filterConversations().length === 0 && !isLoading) {
+    <div class="empty-state">
+      <i class="bi bi-search"></i>
+      <p>No conversations found</p>
+    </div>
+    }
+
+    @for (conversation of filterConversations(); track conversation.conversationid) {
+    <a href="javascript:void(0)" class="nav-item" [class.active]="conversation.conversationid === activeConversationId"
+      (click)="onLoadConversation(conversation)">
+
+      <span class="text-truncate">{{ conversation.conversationtitle }}</span>
+
+      <i class="bi bi-trash delete-icon" (click)="onDeleteChat(conversation.conversationid, $event)"
+        title="Delete chat"></i>
+    </a>
+    }
+  </div>
+
+  <div class="user-profile">
+    <div class="avatar">
+      <img src="assets/images/user-dark.png" alt="User" class="logo-dark-theme" />
+      <img src="assets/images/user-light.png" alt="User" class="logo-light-theme" />
+    </div>
+    <div class="user-info">
+      <h4>Admin User</h4>
+      <p>admin@noventiq.com</p>
+    </div>
+    <button class="logout-btn" (click)="onLogout()" title="Logout">
+      <i class="bi bi-box-arrow-right"></i>
+    </button>
+  </div>
+</aside>

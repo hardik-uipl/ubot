@@ -1,0 +1,199 @@
+/* All styles moved to src/styles-consolidated.css for reusability */
+
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: var(--bg-body);
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Animated Background */
+.anime-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.anime-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+    width: 100px;
+    height: 100px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.2;
+    filter: blur(2px);
+}
+
+.anime-circle:nth-child(odd) {
+    background: radial-gradient(circle, rgba(100, 150, 255, 0.2) 0%, rgba(100, 150, 255, 0.05) 50%, transparent 100%);
+}
+
+.anime-circle:nth-child(3n) {
+    width: 150px;
+    height: 150px;
+}
+
+.anime-circle:nth-child(5n) {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(150, 100, 255, 0.2) 0%, rgba(150, 100, 255, 0.05) 50%, transparent 100%);
+}
+
+.login-card {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--bg-sidebar);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    max-width: 160px;
+    height: auto;
+}
+
+.login-divider {
+    height: 1px;
+    background: var(--border-color, rgba(255, 255, 255, 0.1));
+    margin: 1.5rem 0;
+    opacity: 0.7;
+}
+
+.login-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.custom-input {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.custom-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.custom-input:focus {
+    background-color: var(--bg-body);
+    outline: none;
+    box-shadow: none;
+    border-color: var(--brand-color);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 18px;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--text-primary);
+}
+
+.forgot-link {
+    color: var(--brand-color);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.continue-button {
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: var(--brand-color);
+    color: #ffffff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.continue-button:hover:not(:disabled) {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.continue-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.signup-text {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.signup-link {
+    color: var(--brand-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        max-width: 100%;
+    }
+
+    .logo {
+        max-width: 150px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+}

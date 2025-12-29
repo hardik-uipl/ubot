@@ -1,0 +1,31 @@
+<!-- Modern Navbar -->
+<nav class="matte-blue-glass navbar-modern d-none d-lg-flex">
+  <div class="navbar-content">
+    <!-- Theme toggle -->
+    <label class="switch">
+      <input type="checkbox" [checked]="darkmode" (change)="toggleDarkmode()" />
+      <span class="slider">
+        <i class="bi bi-moon-fill moon-icon"></i>
+        <i class="bi bi-sun-fill sun-icon"></i>
+      </span>
+    </label>
+  </div>
+</nav>
+
+<!-- Mobile Navbar -->
+<nav class="mobile-navbar d-lg-none">
+  <button class="mobile-menu-btn" (click)="toggleMobileMenu.emit()">
+    <i class="bi bi-list"></i>
+  </button>
+  <div class="mobile-logo">
+    <img src="assets/images/logo-white.png" alt="Logo" class="logo-dark-theme" />
+    <img src="assets/images/logo.svg" alt="Logo" class="logo-light-theme" />
+  </div>
+  <label class="switch">
+    <input type="checkbox" [checked]="darkmode" (change)="toggleDarkmode()" />
+    <span class="slider">
+      <i class="bi bi-moon-fill moon-icon"></i>
+      <i class="bi bi-sun-fill sun-icon"></i>
+    </span>
+  </label>
+</nav>

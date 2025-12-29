@@ -1,0 +1,229 @@
+<input #fileInput type="file" class="d-none" (change)="onFileSelect($event)" [accept]="getSupportedFileTypesAccept()" />
+
+
+<main class="main-content">
+  <div class="content-wrapper">
+
+    @if (messages.length === 0) {
+    <div class="hero-container">
+
+      <div class="text-center">
+        <img src="assets/images/logo-white.png" alt="Noventiq" class="hero-logo logo-dark-theme mb-4">
+        <img src="assets/images/logo.svg" alt="Noventiq" class="hero-logo logo-light-theme mb-4">
+        <h1 class="hero-title">What’s on your mind?</h1>
+      </div>
+
+      <div class="input-container center-mode">
+
+        @if (selectedFiles.length > 0) {
+        <div class="file-preview-strip">
+          @for (file of selectedFiles; track file.name; let i = $index) {
+          <div class="preview-thumb">
+            @if (isImage(file)) {
+            <img [src]="getFilePreview(file)" alt="preview" />
+            } @else {
+            <div class="d-flex align-items-center justify-content-center h-100 w-100">
+              <i class="bi bi-file-earmark-fill text-adaptive"></i>
+            </div>
+            }
+            <button class="preview-remove" (click)="removeFile(i)" title="Remove">✕</button>
+          </div>
+          }
+        </div>
+        }
+
+        <div class="input-header">
+<i class="bi bi-stars"></i>
+          <textarea #messageInputCenter class="chat-textarea" placeholder="Ask anything..." [(ngModel)]="query"
+            (keydown.enter)="onSendMessage()" [disabled]="isLoading">
+            </textarea>
+        </div>
+
+        <div class="input-actions">
+          <button class="btn-attach" (click)="fileInput.click()">
+           Attach
+          </button>
+          <button class="btn-send" [disabled]="isLoading" (click)="onSendMessage()">
+<i class="bi bi-send-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="suggestions-grid">
+        <div class="suggestion-card" (click)="sendSuggestion('Write a to-do list for a personal project')">
+          <p>Write a to-do list for a personal project</p>
+          <i class="bi bi-person-fill card-icon"></i>
+        </div>
+        <div class="suggestion-card" (click)="sendSuggestion('Summarize this article in one paragraph')">
+          <p>Summarize this article in one paragraph</p>
+          <i class="bi bi-chat-text-fill card-icon"></i>
+        </div>
+        <div class="suggestion-card" (click)="sendSuggestion('How does AI work in a technical capacity')">
+          <p>How does AI work in a technical capacity</p>
+          <i class="bi bi-code-slash card-icon"></i>
+        </div>
+      </div>
+
+    </div>
+    }
+
+
+    @else {
+
+    <div #messagesContainer class="chat-history-area">
+
+      @for (message of messages; track message.id; let i = $index) {
+        <div class="message-wrapper" [ngClass]="{'user': message.role === 'Human', 'assistant': message.role === 'Assistant'}">
+          
+          @if (message.role === 'Assistant') {
+            <div class="avatar-container">
+              <img class="bot-icon" src="assets/images/bot-avatar.png" alt="Bot" onerror="this.src='assets/images/logo.svg'">
+            </div>
+          }
+
+          <div [ngClass]="{'user-message-bubble': message.role === 'Human', 'bot-message-container': message.role === 'Assistant'}">
+            @if (message.role === 'Assistant') {
+              <div class="bot-message-bubble">
+                @if (message.content && message.content.trim()) {
+                  <div class="message-content" [innerHTML]="formatMessage(message.content)"></div>
+                } @else if (isLoading && i === messages.length - 1) {
+                  <!-- Show AI is responding for empty last message while loading -->
+                  <div class="ai-responding">
+                    <span>AI is responding</span>
+                    <span class="typing-dots">
+                      <span class="dot"></span>
+                      <span class="dot"></span>
+                      <span class="dot"></span>
+                    </span>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="message-content" [innerHTML]="formatMessage(message.content)"></div>
+            }
+            
+            @if (message.attachment) {
+              <div class="attachment-box">
+                @if (message.attachment.fileType.startsWith('image/') && message.attachment.fileData) {
+                  <img [src]="'data:' + message.attachment.fileType + ';base64,' + message.attachment.fileData"
+                    style="max-width: 100%; border-radius: 4px; cursor: pointer;"
+                    (click)="openImagePreview('data:' + message.attachment.fileType + ';base64,' + message.attachment.fileData)" />
+                } @else {
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-file-earmark-fill"></i>
+                    <span style="font-size: 13px;">{{ message.attachment.fileName }}</span>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (message.role === 'Assistant' && (!isLoading || i !== messages.length - 1)) {
+              <div class="message-actions-row">
+                <div class="message-actions">
+                  <i class="bi" [ngClass]="message.sentiment === 'positive' ? 'bi-hand-thumbs-up-fill text-primary' : 'bi-hand-thumbs-up'" (click)="toggleLike(i, message.questionid, 'POSITIVE')"></i>
+                  <i class="bi" [ngClass]="message.sentiment === 'negative' ? 'bi-hand-thumbs-down-fill text-danger' : 'bi-hand-thumbs-down'" (click)="toggleDislike(i, message.questionid, 'NEGATIVE')"></i>
+                  <i class="bi bi-chat-dots" [class.text-success]="feedbackSubmitted[message.id]" data-bs-toggle="offcanvas" [attr.data-bs-target]="'#offcanvas-' + message.id"></i>
+                  <i [class]="getCopyIcon(message.id)" (click)="copyToClipboard(message.content, message.id)"></i>
+                </div>
+                
+                <!-- Token usage info - shows on message hover -->
+                @if (message.tokenUsage) {
+                  <div class="token-info">
+                    <span class="token-item" title="Input Tokens">
+                      <i class="bi bi-arrow-down-circle"></i> {{ message.tokenUsage.inputTokens }}
+                    </span>
+                    <span class="token-separator">|</span>
+                    <span class="token-item" title="Output Tokens">
+                      <i class="bi bi-arrow-up-circle"></i> {{ message.tokenUsage.outputTokens }}
+                    </span>
+                    <span class="token-separator">|</span>
+                    <span class="token-item token-total" title="Total Tokens">
+                      <i class="bi bi-coin"></i> {{ message.tokenUsage.totalTokens }}
+                    </span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          @if (message.role === 'Human') {
+            <div class="avatar-container ms-2">
+              <div class="user-avatar">
+                <i class="bi bi-person-circle"></i>
+              </div>
+            </div>
+          }
+        </div>
+      }
+      
+    </div>
+
+    <div class="bottom-input-wrapper">
+      <div class="input-container bottom-mode">
+
+        @if (selectedFiles.length > 0) {
+        <div class="file-preview-strip">
+          @for (file of selectedFiles; track file.name; let i = $index) {
+          <div class="preview-thumb">
+            @if (isImage(file)) {
+            <img [src]="getFilePreview(file)" alt="preview" />
+            } @else {
+            <div class="d-flex align-items-center justify-content-center h-100 w-100">
+              <i class="bi bi-file-earmark-fill text-adaptive"></i>
+            </div>
+            }
+            <button class="preview-remove" (click)="removeFile(i)">✕</button>
+          </div>
+          }
+        </div>
+        }
+
+        <div class="input-row">
+          <i class="bi bi-stars input-icon"></i>
+          <input #messageInput type="text" class="chat-input" placeholder="Ask anything..." [(ngModel)]="query"
+            (keydown.enter)="onSendMessage()" [disabled]="isLoading" />
+          <button class="btn-attach" (click)="fileInput.click()" title="Attach file">
+            <i class="bi bi-paperclip"></i>
+          </button>
+          <button class="btn-send" [disabled]="isLoading" (click)="onSendMessage()" title="Send message">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+
+  </div>
+</main>
+
+
+@if (imagePreviewUrl) {
+<div class="image-preview-modal" (click)="closeImagePreview()">
+  <div class="image-preview-content" (click)="$event.stopPropagation()">
+    <button class="image-preview-close" (click)="closeImagePreview()" title="Close">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <img [src]="imagePreviewUrl" alt="Full Preview" style="max-height: 90vh; max-width: 90vw; border-radius: 8px;" />
+  </div>
+</div>
+}
+
+@for (message of messages; track message.id) {
+<div class="offcanvas offcanvas-end feedback-offcanvas" tabindex="-1" [id]="'offcanvas-' + message.id">
+  <div class="offcanvas-header feedback-header">
+    <h5 class="feedback-title">Feedback</h5>
+    <button type="button" class="btn-close feedback-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body feedback-body">
+    <div class="mb-3">
+      <label class="form-label fw-semibold feedback-label">Share your feedback</label>
+      <textarea #feedbackText class="form-control feedback-textarea" rows="4" placeholder="Write your feedback here..."
+        [value]="message.feedback || ''"></textarea>
+    </div>
+    <button class="btn btn-primary w-100 feedback-submit"
+      (click)="onSubmitFeedback(feedbackText.value, message.id); feedbackText.value = ''" data-bs-dismiss="offcanvas">
+      Submit Feedback
+    </button>
+  </div>
+</div>
+}
