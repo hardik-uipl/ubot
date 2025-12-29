@@ -6,6 +6,7 @@ ubot is an end-to-end chatbot application with fully integrated frontend and bac
 
 The project follows a modular full-stack architecture, enabling seamless communication between the user interface and backend services. It is designed with scalability, maintainability, and extensibility in mind, making it suitable for both prototypes and production-ready chatbot systems.
 
+
 🚀 Features
 
 🔗 Unified Full-Stack Codebase
@@ -22,6 +23,7 @@ Simple integration with databases, third-party services, or AI/LLM providers
 
 🛠️ Developer-Friendly Setup
 Straightforward configuration and easy onboarding
+
 
 🎯 Use Cases
 
