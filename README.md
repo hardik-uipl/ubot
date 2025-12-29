@@ -1,6 +1,6 @@
-🤖 ubot
+🤖 uBot
 
-ubot is an end-to-end chatbot application with fully integrated frontend and backend components, built to deliver fast, responsive, and intelligent conversational experiences.
+uBot is an end-to-end chatbot application with fully integrated frontend and backend components, built to deliver fast, responsive, and intelligent conversational experiences.
 
 ✨ Overview
 
